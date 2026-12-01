@@ -1,3 +1,4 @@
+from datetime import date
 from tests.conftest import register
 
 def test_registration_creates_account_and_dashboard(client):
@@ -7,6 +8,7 @@ def test_registration_creates_account_and_dashboard(client):
 
 def test_duplicate_email_is_rejected(client):
     register(client)
+    client.post("/auth/logout", follow_redirects=True)
     response=client.post("/auth/register",data={"name":"Other","email":"student@example.com","password":"password123"},follow_redirects=True)
     assert b"already exists" in response.data
 
