@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pocketplan-student-budget-tracker
+    runtime: docker
+    plan: free
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pocketplan-db
+          property: connectionString
+databases:
+  - name: pocketplan-db
+    plan: free
